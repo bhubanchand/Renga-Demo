@@ -1,0 +1,3141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renga Technologies | Engineering Digital Confidence</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fdfdfd;
+            --text-primary: #0a0a0a;
+            --text-secondary: #52525b;
+            --accent-color: #6f3895;
+            --cta-primary: #6f3895;
+            --cta-primary-hover: #542873;
+            --cta-secondary-border: rgba(10, 10, 10, 0.15);
+            --cta-secondary-hover-bg: rgba(10, 10, 10, 0.03);
+            /* Slower, more confident timing curve for institutional feel */
+            --transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            --transition-fast: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            --font-main: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            /* Subtle radial gradient to create a soft vignette/texture feel */
+            background-image: radial-gradient(circle at 100% 0%, #ffffff 0%, #fdfdfd 40%, #f4f4f6 100%);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Focus Dim Overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0);
+            z-index: 9999;
+            pointer-events: none;
+            transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body:has(.nav-item.has-dropdown:hover)::after {
+            background-color: rgba(0, 0, 0, 0.05);
+            /* 5% focus mode */
+        }
+
+        /* Luxury Floating Header Architecture */
+        .site-header {
+            position: fixed;
+            top: 1.5rem;
+            /* Detach from top */
+            left: 5vw;
+            width: 90vw;
+            /* Float within bounds */
+            padding: 1.5rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10000;
+            background-color: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Center-Out Structural Line */
+        .site-header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+            opacity: 0;
+        }
+
+        .site-header:has(.nav-item.has-dropdown:hover)::after,
+        .site-header:has(.nav-item.has-dropdown.is-active)::after {
+            width: 100%;
+            opacity: 1;
+        }
+
+        .site-header.scrolled {
+            top: 1rem;
+            /* Compress top margin slightly */
+            padding: 1rem 2.5rem;
+            /* Compress internal padding */
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06), 0 2px 5px rgba(0, 0, 0, 0.02);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .logo {
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            color: var(--text-primary);
+            text-decoration: none;
+            position: relative;
+            z-index: 1001;
+            transform-origin: left center;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .site-header.scrolled .logo {
+            transform: scale(0.95);
+        }
+
+        .logo-dot {
+            color: var(--accent-color);
+            display: inline-block;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .logo:hover .logo-dot {
+            transform: scale(1.15);
+            /* Pulsing interaction */
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5vw;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 650px;
+            padding-top: 4rem;
+            /* To ensure it sits below header */
+        }
+
+        /* Staggered text animations */
+        .reveal-text {
+            overflow: hidden;
+            display: block;
+        }
+
+        .reveal-text span {
+            display: block;
+            transform: translateY(110%);
+            opacity: 0;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 5vw + 1rem, 5.5rem);
+            font-weight: 700;
+            /* Increased for authority */
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+
+        h1 .reveal-text:nth-child(1) span {
+            animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+        }
+
+        h1 .reveal-text:nth-child(2) span {
+            animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+        }
+
+        .subhead {
+            font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+            font-weight: 400;
+            line-height: 1.65;
+            /* Increased for readability */
+            color: var(--text-secondary);
+            margin-bottom: 3.5rem;
+            max-width: 540px;
+        }
+
+        .subhead-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+        }
+
+        /* Buttons */
+        .cta-group {
+            display: flex;
+            gap: 1.25rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.85s forwards;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 4px;
+            /* Slight rounding for modern feel */
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: #111111;
+            /* Weight reduction */
+            color: #ffffff;
+            border: 1px solid rgba(111, 56, 149, 0.2);
+            /* Subtle 1px purple border */
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(111, 56, 149, 0.2) 0%, transparent 60%);
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: #161616;
+            border-color: rgba(111, 56, 149, 0.8);
+            box-shadow: 0 10px 30px rgba(111, 56, 149, 0.25), inset 0 0 15px rgba(111, 56, 149, 0.08), 0 0 25px rgba(111, 56, 149, 0.35);
+        }
+
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--cta-secondary-border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-primary);
+            background-color: var(--cta-secondary-hover-bg);
+        }
+
+        /* Visual Right Side */
+        .hero-visual {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 55%;
+            height: 100%;
+            z-index: 1;
+            /* Refactored smooth blend into the clear hero background */
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.1) 25%, rgba(0, 0, 0, 1) 75%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.1) 25%, rgba(0, 0, 0, 1) 75%);
+            opacity: 0;
+            animation: fadeInVisual 2s cubic-bezier(0.25, 1, 0.35, 1) 0.5s forwards;
+        }
+
+        .visual-img-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #f8f9fa;
+            /* slightly cool fallback */
+        }
+
+        .hero-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: left center;
+            /* subtle scale up on load */
+            transform-origin: right center;
+            transform: scale(1.03);
+            /* Reduced exaggerated scale */
+            animation: scaleDownLoad 4.5s cubic-bezier(0.25, 1, 0.35, 1) forwards;
+            /* JS will also target this image for scroll parallax */
+            will-change: transform;
+        }
+
+        .data-streams {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            background:
+                linear-gradient(90deg, transparent 95%, rgba(255, 255, 255, 0.06) 95%, rgba(255, 255, 255, 0.01) 100%);
+            background-size: 15vw 100%;
+            animation: streamMove 30s linear infinite;
+            /* slower, more ambient */
+        }
+
+        .data-stream-line {
+            position: absolute;
+            width: 1px;
+            height: 30vh;
+            background: linear-gradient(to bottom, transparent, rgba(111, 56, 149, 0.6), transparent);
+            animation: flowDown 12s linear infinite;
+            opacity: 0;
+            z-index: 3;
+        }
+
+        .line-1 {
+            left: 20%;
+            top: -30vh;
+            animation-delay: 0s;
+        }
+
+        .line-2 {
+            left: 50%;
+            top: -30vh;
+            animation-delay: 2.5s;
+            animation-duration: 6s;
+        }
+
+        .line-3 {
+            left: 80%;
+            top: -30vh;
+            animation-delay: 4.1s;
+            animation-duration: 9s;
+        }
+
+        /* Keyframes */
+        @keyframes slideUp {
+            0% {
+                transform: translateY(110%);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeUp {
+            0% {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeDown {
+            0% {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInVisual {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 0.9;
+            }
+
+            /* keep slightly transparent to blend with offwhite */
+        }
+
+        @keyframes scaleDownLoad {
+            0% {
+                transform: scale(1.03);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes streamMove {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 15vw 0;
+            }
+        }
+
+        @keyframes flowDown {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            80% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(130vh);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero-visual {
+                width: 60%;
+                -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.1) 5%, rgba(0, 0, 0, 1) 40%);
+                mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.1) 5%, rgba(0, 0, 0, 1) 40%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                max-width: 100%;
+                margin-top: 15vh;
+            }
+
+            .hero-visual {
+                width: 100%;
+                opacity: 0.25 !important;
+                /* Very faded on mobile */
+                -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 1) 30%);
+                mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 1) 30%);
+            }
+
+            .logo {
+                color: #ffffff;
+                /* Contrast on dark visual if needed, but it's light here */
+            }
+
+            .cta-group {
+                flex-direction: column;
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            h1 {
+                font-size: 2.75rem;
+            }
+
+            .data-streams,
+            .data-stream-line {
+                display: none;
+            }
+        }
+
+        /* Credibility Section */
+        .credibility {
+            padding: 10vw 5vw;
+            /* Increased breathing space */
+            background-color: #fafafa;
+            /* Subtle differentiation */
+            position: relative;
+            z-index: 10;
+        }
+
+        .cred-header {
+            max-width: 800px;
+            margin-bottom: 5rem;
+        }
+
+        .micro-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .cred-heading {
+            font-size: clamp(2rem, 3vw, 3rem);
+            font-weight: 500;
+            line-height: 1.1;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .cred-para {
+            font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+            color: var(--text-secondary);
+            line-height: 1.5;
+            max-width: 600px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 5rem;
+        }
+
+        .stat-item {
+            border-left: 1px solid rgba(0, 0, 0, 0.08);
+            /* slightly softer */
+            padding-left: 2rem;
+            /* Increased padding */
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .stat-number {
+            font-size: 2.75rem;
+            font-weight: 500;
+            /* Medium weight but large */
+            letter-spacing: -0.04em;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .stat-title {
+            font-size: 1rem;
+            /* Reduced to support the number */
+            font-weight: 400;
+            /* Regular weight */
+            color: var(--text-secondary);
+            /* Less contrast than number */
+            line-height: 1.5;
+        }
+
+        .divider {
+            height: 1px;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.08);
+            margin-bottom: 3rem;
+        }
+
+        .compliance-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding-top: 2rem;
+            /* Increased distance */
+        }
+
+        .compliance-item {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            color: var(--text-primary);
+            /* Darker for emphasis */
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        .compliance-icon {
+            width: 18px;
+            /* Slightly smaller */
+            height: 18px;
+            stroke: var(--text-secondary);
+            /* Icon softer than text */
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        /* Scroll Animations */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .compliance-strip {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+        }
+
+        /* Capabilities Section */
+        .capabilities {
+            padding: 10vw 5vw;
+            /* Match the new increased spacing */
+            background-color: #ffffff;
+            /* Contrast with the credibility section */
+            position: relative;
+            z-index: 10;
+        }
+
+        .cap-header {
+            max-width: 800px;
+            margin-bottom: 5rem;
+        }
+
+        .cap-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+        }
+
+        .cap-card {
+            background-color: #111111;
+            border: none;
+            /* Removed standard corporate border */
+            padding: 4.5rem 4rem;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .cap-card-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cap-card .cap-title {
+            color: #ffffff;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cap-card .cap-desc {
+            color: rgba(255, 255, 255, 0.85);
+            position: relative;
+            z-index: 2;
+        }
+
+        .cap-card-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+            transition: transform 1.5s ease-out;
+            /* Elite 1.5s hover zoom */
+        }
+
+        .cap-card-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(10, 10, 10, 0.95) 100%);
+        }
+
+        .cap-card:hover .cap-card-bg {
+            transform: scale(1.05);
+        }
+
+        /* Left accent line */
+        .cap-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: var(--accent-color);
+            /* Updated to purple for dark contrast */
+            opacity: 0;
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: var(--transition);
+            z-index: 3;
+        }
+
+        .cap-card:hover {
+            transform: translateY(-6px);
+            /* Tactile 6px levitation */
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            /* Deeper expensive shadow */
+        }
+
+        .cap-card:hover::before {
+            opacity: 1;
+            transform: scaleY(1);
+            transform-origin: top;
+        }
+
+        .cap-card:hover::after {
+            opacity: 1;
+            background-image:
+                radial-gradient(circle at 100% 100%, rgba(10, 10, 10, 0.06) 0%, transparent 70%),
+                linear-gradient(135deg, transparent 20%, rgba(10, 10, 10, 0.02) 100%);
+        }
+
+        .cap-card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cap-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+        }
+
+        .cap-desc {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 1024px) {
+            .cap-grid {
+                gap: 2rem;
+            }
+
+            .cap-card {
+                padding: 3.5rem 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cap-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cap-card {
+                padding: 2.5rem 2rem;
+            }
+
+            .cap-title {
+                font-size: 1.35rem;
+            }
+        }
+
+        /* Industries Section - Immersive Scroll */
+        .industries-wrapper {
+            position: relative;
+            width: 100%;
+            background-color: var(--cta-primary);
+            /* Dark base for transition */
+        }
+
+        .industry-panel {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            /* Creates a slight darkened fade at the top/bottom edges of the panel itself to blend */
+            box-shadow: inset 0 20vh 20vh -20vh rgba(0, 0, 0, 0.6), inset 0 -20vh 20vh -20vh rgba(0, 0, 0, 0.6);
+        }
+
+        /* Atmospheric Separator */
+        .industry-panel::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            /* Top and bottom gradient dividers with backdrop blur */
+            background: linear-gradient(180deg,
+                    rgba(15, 15, 17, 1) 0%,
+                    rgba(15, 15, 17, 0.8) 5%,
+                    transparent 20%,
+                    transparent 80%,
+                    rgba(15, 15, 17, 0.8) 95%,
+                    rgba(15, 15, 17, 1) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            /* Mask to apply blur ONLY at the top and bottom where the gradient is solid */
+            mask-image: linear-gradient(180deg, black 0%, black 15%, transparent 20%, transparent 80%, black 85%, black 100%);
+            -webkit-mask-image: linear-gradient(180deg, black 0%, black 15%, transparent 20%, transparent 80%, black 85%, black 100%);
+        }
+
+        .ind-parallax-wrapper {
+            position: absolute;
+            inset: -15%;
+            width: 130%;
+            height: 130%;
+            will-change: transform;
+        }
+
+        /* The Background Parallax Image Layer */
+        .ind-bg-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            transform-origin: center center;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1c;
+            transition: transform 1.5s ease-out;
+        }
+
+        .industry-panel:hover .ind-bg-layer {
+            transform: scale(1.05);
+        }
+
+        .ind-bg-layer.bg-gov {
+            background-image: url('industry_gov_1772303292960.png');
+        }
+
+        .ind-bg-layer.bg-fin {
+            background-image: url('industry_finance_1772303369091.png');
+        }
+
+        .ind-bg-layer.bg-hlt {
+            background-image: url('industry_health_1772303384178.png');
+        }
+
+        .ind-bg-layer.bg-log {
+            background-image: url('industry_logistics_1772303310177.png');
+        }
+
+        .ind-bg-layer.bg-edu {
+            background-image: url('industry_edu_1772303342560.png');
+        }
+
+        /* Very dark overlay 15-20% readability layer + gradient to darken left side for text */
+        .ind-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            /* Increased darkness for better blending and premium feel */
+            background: linear-gradient(90deg, rgba(5, 5, 7, 0.95) 0%, rgba(5, 5, 7, 0.7) 40%, rgba(5, 5, 7, 0.3) 100%);
+        }
+
+        /* Content Container */
+        .ind-content {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            padding: 0 5vw;
+            max-width: 800px;
+        }
+
+        /* The thin vertical accent line */
+        .ind-accent-line {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--accent-color);
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .industry-panel.is-visible .ind-accent-line {
+            transform: scaleY(1);
+        }
+
+        .ind-text-wrapper {
+            position: relative;
+            padding-left: 2.5rem;
+            /* Room for the accent line */
+        }
+
+        .ind-number {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 1rem;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .ind-title {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            font-weight: 500;
+            line-height: 1.05;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        .ind-desc {
+            font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 500px;
+        }
+
+        /* Fade Up reveal unique for dark images */
+        .ind-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.25, 1, 0.35, 1), transform 1.2s cubic-bezier(0.25, 1, 0.35, 1);
+        }
+
+        .industry-panel.is-visible .ind-reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile adjustment for industry */
+        @media (max-width: 768px) {
+            .ind-overlay {
+                background: linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.3) 100%);
+            }
+
+            .ind-content {
+                margin-top: 20vh;
+                /* push to bottom on mobile */
+            }
+
+            .ind-text-wrapper {
+                padding-left: 1.5rem;
+            }
+        }
+
+        /* Case Study Section */
+        .case-study {
+            padding: 10vw 5vw;
+            background-color: var(--bg-color);
+            /* Kept light and crisp */
+            position: relative;
+            z-index: 10;
+        }
+
+        .cs-header {
+            max-width: 800px;
+            margin-bottom: 5rem;
+        }
+
+        .cs-layout {
+            display: flex;
+            gap: 5vw;
+        }
+
+        .cs-content {
+            flex: 0 0 40%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .cs-visual {
+            flex: 0 0 55%;
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            /* Subtly differentiate the box from pure white bg */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            min-height: 500px;
+        }
+
+        .cs-title {
+            font-size: 2rem;
+            font-weight: 500;
+            line-height: 1.2;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            letter-spacing: -0.01em;
+        }
+
+        .cs-text-block {
+            margin-bottom: 2rem;
+        }
+
+        .cs-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .cs-desc {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .cs-metrics {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 1rem;
+            margin-bottom: 3rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            /* institutional dividing line */
+            padding-top: 2rem;
+        }
+
+        .cs-metric-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .cs-metric-number {
+            font-size: 3rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1;
+            letter-spacing: -0.04em;
+        }
+
+        .cs-metric-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .cs-link {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .cs-link:hover {
+            color: var(--text-secondary);
+            transform: translateX(4px);
+        }
+
+        .cs-link svg {
+            width: 16px;
+            height: 16px;
+            margin-left: 8px;
+            transition: var(--transition);
+        }
+
+        .cs-link:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* Parallax wrapper separated for JS control */
+        .cs-parallax-wrapper {
+            position: absolute;
+            inset: -15%;
+            width: 130%;
+            height: 130%;
+            will-change: transform;
+        }
+
+        /* Parallax image in right column */
+        .cs-bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            background-color: #111111;
+            background-image: url('case_study_parallax_1772298045080.png');
+            background-size: cover;
+            transition: transform 1.5s ease-out;
+            /* Elite Hover zoom */
+        }
+
+        .cs-visual:hover .cs-bg-image {
+            transform: scale(1.05);
+            /* Hover Zoom Physics */
+        }
+
+        .cs-visual-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.04);
+            /* very soft overlay, just to blend */
+            z-index: 2;
+        }
+
+        @media (max-width: 1024px) {
+            .cs-layout {
+                flex-direction: column;
+            }
+
+            .cs-content,
+            .cs-visual {
+                flex: 0 0 100%;
+                width: 100%;
+            }
+
+            .cs-visual {
+                height: 400px;
+                min-height: auto;
+            }
+
+            .cs-metrics {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cs-metrics {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .gp-map-container {
+                margin-bottom: 4rem;
+            }
+
+            .gp-info-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Global Presence Section */
+        .global-presence {
+            padding: 10vw 5vw;
+            background-color: #ffffff;
+            /* Contrast against the #fafafa case study */
+            position: relative;
+            z-index: 10;
+        }
+
+        .gp-header {
+            max-width: 800px;
+            margin-bottom: 4rem;
+        }
+
+        .gp-divider {
+            height: 1px;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.06);
+            margin-bottom: 5rem;
+        }
+
+        /* Map Container */
+        .gp-map-container {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto 6rem;
+        }
+
+        /* SVG Map Styling */
+        .world-map {
+            width: 100%;
+            height: auto;
+            fill: #f4f4f5;
+            /* very soft gray */
+            stroke: #e4e4e7;
+            /* slightly darker but soft outline */
+            stroke-width: 0.5px;
+        }
+
+        /* Highlighted Regions Overlay */
+        .world-map .region-active {
+            fill: #e0e0e0;
+            /* slightly darker to highlight Africa/South Asia, but still subtle */
+            transition: var(--transition);
+        }
+
+        /* Pulse Markers */
+        .pulse-marker {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--text-primary);
+            /* Institutional, no flashy colors */
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+
+        .pulse-marker::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: var(--text-primary);
+            transform: translate(-50%, -50%);
+            animation: softPulse 3.5s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+            /* Slow, subtle */
+        }
+
+        /* Roughly positioned over key regions purely via CSS overlay on the relative container holding the SVG */
+        .marker-nairobi {
+            top: 62%;
+            left: 56%;
+        }
+
+        /* East Africa approx */
+        .marker-lagos {
+            top: 55%;
+            left: 48%;
+        }
+
+        /* West Africa approx */
+        .marker-mumbai {
+            top: 46%;
+            left: 69%;
+        }
+
+        /* South Asia / India approx */
+        .marker-singapore {
+            top: 60%;
+            left: 78%;
+        }
+
+        /* SE Asia approx */
+
+        @keyframes softPulse {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.6;
+            }
+
+            70% {
+                transform: translate(-50%, -50%) scale(3.5);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(3.5);
+                opacity: 0;
+            }
+        }
+
+        /* Info Blocks Below Map */
+        .gp-info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .gp-info-block {
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            /* Institutional dividing line */
+            padding-top: 1.5rem;
+        }
+
+        .gp-info-title {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.4;
+            letter-spacing: -0.01em;
+        }
+
+        /* Leadership & Governance Section */
+        .leadership {
+            padding: 10vw 5vw;
+            background-color: var(--bg-color);
+            /* Light crisp background, likely #fdfdfd */
+            position: relative;
+            z-index: 10;
+        }
+
+        .ldr-header {
+            max-width: 800px;
+            margin-bottom: 4rem;
+        }
+
+        .ldr-divider {
+            height: 1px;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.06);
+            margin-bottom: 5rem;
+        }
+
+        /* 3-Column Profile Grid */
+        .ldr-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .ldr-profile {
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .ldr-profile:hover {
+            transform: translateY(-4px);
+            /* Very subtle, non-excessive hover */
+        }
+
+        .ldr-image-wrapper {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            /* Professional, traditional portrait cut */
+            background-color: #f0f0f0;
+            /* Neutral fallback */
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ldr-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            filter: grayscale(100%) contrast(1.05);
+            /* Black and white to enforce institutional tone */
+            transition: var(--transition);
+        }
+
+        .ldr-profile:hover .ldr-image-wrapper img {
+            filter: grayscale(0%) contrast(1.05);
+            /* Color reveal on hover */
+            transform: scale(1.02);
+            /* Hyper subtle image scale */
+        }
+
+        .ldr-name {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .ldr-title {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--cta-primary);
+            /* slightly stronger than text-secondary for titles */
+            margin-bottom: 1rem;
+        }
+
+        .ldr-desc {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .linkedin-link {
+            color: var(--text-secondary);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .linkedin-link:hover {
+            color: var(--text-primary);
+        }
+
+        .linkedin-link svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* Governance Statement Block */
+        .governance-block {
+            background-color: #ffffff;
+            /* Contrast against the #fdfdfd base */
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            padding: 4.5rem;
+            border-radius: 4px;
+        }
+
+        .gov-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .gov-statment {
+            font-size: 1.15rem;
+            line-height: 1.65;
+            color: var(--text-secondary);
+            max-width: 900px;
+        }
+
+        .gov-statement strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        @media (max-width: 1024px) {
+            .gp-info-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2.5rem;
+            }
+
+            .ldr-grid {
+                gap: 2.5rem;
+            }
+
+            .governance-block {
+                padding: 3.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cs-metrics {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .gp-map-container {
+                margin-bottom: 4rem;
+            }
+
+            .gp-info-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .ldr-grid {
+                grid-template-columns: 1fr;
+                gap: 3.5rem;
+            }
+
+            .governance-block {
+                padding: 2.5rem 2rem;
+            }
+
+            .ldr-image-wrapper {
+                aspect-ratio: 4 / 3;
+                /* Switch to horizontal on mobile so it isn't too tall */
+            }
+
+            .eng-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .eng-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+
+            .eng-form-submit {
+                grid-column: span 1;
+            }
+
+            .eng-form-container {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+
+        /* Strategic Engagement Section */
+        .engagement {
+            padding: 10vw 5vw;
+            background-color: #fafafa;
+            position: relative;
+            z-index: 10;
+        }
+
+        .eng-header {
+            max-width: 800px;
+            margin-bottom: 4rem;
+        }
+
+        .eng-divider {
+            height: 1px;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.06);
+            margin-bottom: 5rem;
+        }
+
+        .eng-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 6rem;
+        }
+
+        .eng-pathway {
+            background-color: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 3rem;
+            border-radius: 4px;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .eng-pathway:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+            border-color: rgba(0, 0, 0, 0.08);
+        }
+
+        .eng-pathway-accent {
+            width: 24px;
+            height: 2px;
+            background-color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .eng-pathway:hover .eng-pathway-accent {
+            width: 36px;
+        }
+
+        .eng-pathway-title {
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .eng-pathway-arrow {
+            width: 18px;
+            height: 18px;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            opacity: 0.5;
+        }
+
+        .eng-pathway:hover .eng-pathway-arrow {
+            opacity: 1;
+            transform: translateX(4px);
+            color: var(--text-primary);
+        }
+
+        .eng-pathway-desc {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 0;
+        }
+
+        .eng-form-container {
+            background-color: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 4.5rem;
+            border-radius: 4px;
+            max-width: 1000px;
+        }
+
+        .eng-form-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 2.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .eng-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .form-group::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0%;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+
+        .form-group:focus-within::after {
+            width: 100%;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            padding: 1.2rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: var(--text-primary);
+            background-color: #fafafa;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 2px;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            background-color: #ffffff;
+            border-color: rgba(0, 0, 0, 0.08);
+            /* Keep stable to let pseudo border overlay */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            /* Tacile interaction */
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .eng-form-submit {
+            grid-column: span 2;
+            display: flex;
+            justify-content: flex-start;
+            margin-top: 1rem;
+        }
+
+        .btn-submit-inquiry {
+            background-color: var(--text-primary);
+            color: #ffffff;
+            font-weight: 500;
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 2px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit-inquiry:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            background-color: var(--cta-primary-hover);
+        }
+
+        /* Desktop Navigation System */
+        .desktop-nav {
+            display: none;
+        }
+
+        @media (min-width: 1024px) {
+            .desktop-nav {
+                display: flex;
+                align-items: center;
+            }
+
+            .nav-list {
+                display: flex;
+                list-style: none;
+                gap: 2.5rem;
+                margin: 0;
+                padding: 0;
+                transition: gap 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .site-header.scrolled .nav-list {
+                gap: 1.75rem;
+            }
+
+            .nav-item {
+                /* Removed position: relative to allow mega menu to anchor to the floating header width */
+                height: 100%;
+                display: flex;
+                align-items: center;
+            }
+
+            .nav-link {
+                text-decoration: none;
+                color: var(--text-primary);
+                font-size: 0.95rem;
+                font-weight: 500;
+                padding: 0.75rem 1rem;
+                transition: color 0.4s ease;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                position: relative;
+                border-radius: 8px;
+                z-index: 1;
+            }
+
+            /* Sliding Capsule Highlight */
+            .nav-link::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background-color: rgba(111, 56, 149, 0.5);
+                /* Higher baseline tint for easing */
+                border-radius: 10px;
+                /* Increased radius */
+                opacity: 0;
+                transform: scale(0.95);
+                z-index: -1;
+                transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+                /* Inertia easing */
+                box-shadow: inset 0 0 6px rgba(111, 56, 149, 0.1), 0 2px 8px rgba(111, 56, 149, 0.05);
+                /* Inner glow and micro shadow */
+            }
+
+            .nav-link:hover::before,
+            .nav-item.active .nav-link::before {
+                opacity: 0.12;
+                transform: scale(1);
+            }
+
+            .nav-link:hover {
+                color: var(--accent-color);
+            }
+
+            /* Mega Menu Panel Expansion */
+            .mega-menu {
+                position: absolute;
+                top: 100%;
+                /* Pure CSS Hover Bridge */
+                border-top: 12px solid transparent;
+                background-clip: padding-box;
+                left: 0;
+                right: 0;
+                margin: 0 auto;
+                width: 100%;
+                max-width: 1100px;
+                padding: 0 2rem;
+                /* Viewport safety padding */
+                max-height: 70vh;
+                /* Safe scroll */
+                overflow-y: auto;
+                transform: scale(0.98);
+                /* Removed translateX(-50%) */
+                transform-origin: top center;
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(250, 250, 252, 0.95) 100%);
+                backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px);
+                border-radius: 12px;
+                box-shadow: 0 30px 60px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+                pointer-events: auto;
+                /* Required for hover stability */
+                z-index: 10010;
+                /* Background moved to pseudo element to allow transparent border */
+                border-radius: 12px;
+                box-shadow: 0 30px 60px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
+            }
+
+            .mega-menu::before {
+                content: '';
+                position: absolute;
+                top: 12px;
+                /* Start below the transparent hover bridge */
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(250, 250, 252, 0.95) 100%);
+                backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px);
+                border-radius: 12px;
+                border: 1px solid rgba(255, 255, 255, 0.6);
+                z-index: -1;
+            }
+
+            /* Removed invisible hover bridge - using pure structural CSS margins */
+
+            .nav-item.has-dropdown:hover .mega-menu,
+            .nav-item.has-dropdown:focus-within .mega-menu {
+                opacity: 1;
+                visibility: visible;
+                transform: scale(1);
+                pointer-events: auto;
+            }
+
+            .mega-menu-inner {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                padding: 2.5rem;
+                gap: 3rem;
+                transform: translateY(12px);
+                opacity: 0;
+                transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+            }
+
+            .nav-item.has-dropdown:hover .mega-menu-inner,
+            .nav-item.has-dropdown:focus-within .mega-menu-inner {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .mega-col {
+                display: flex;
+                /* Flex 1 removed since grid applies */
+                flex-direction: column;
+                gap: 1.2rem;
+                position: relative;
+                opacity: 0;
+                transform: translateY(12px);
+                transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .nav-item.has-dropdown:hover .mega-col,
+            .nav-item.has-dropdown:focus-within .mega-col {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .nav-item.has-dropdown:hover .mega-col:nth-child(1),
+            .nav-item.has-dropdown:focus-within .mega-col:nth-child(1) {
+                transition-delay: 0.1s;
+            }
+
+            .nav-item.has-dropdown:hover .mega-col:nth-child(2),
+            .nav-item.has-dropdown:focus-within .mega-col:nth-child(2) {
+                transition-delay: 0.15s;
+            }
+
+            .nav-item.has-dropdown:hover .mega-col:nth-child(3),
+            .nav-item.has-dropdown:focus-within .mega-col:nth-child(3) {
+                transition-delay: 0.2s;
+            }
+
+            .mega-col+.mega-col::before {
+                content: '';
+                position: absolute;
+                left: -1.5rem;
+                top: 0;
+                bottom: 0;
+                width: 1px;
+                background-color: rgba(0, 0, 0, 0.05);
+            }
+
+            .mega-desc-col {
+                justify-content: center;
+            }
+
+            .mega-desc {
+                font-size: 0.95rem;
+                line-height: 1.6;
+                color: var(--text-secondary);
+                margin: 0;
+                opacity: 0;
+                transform: translateY(12px);
+                transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .nav-item.has-dropdown:hover .mega-desc,
+            .nav-item.has-dropdown:focus-within .mega-desc {
+                opacity: 1;
+                transform: translateY(0);
+                transition-delay: 0.3s;
+            }
+
+            .nav-item.has-dropdown:hover .mega-desc {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .mega-link {
+                text-decoration: none;
+                color: var(--text-primary);
+                font-size: 0.95rem;
+                font-weight: 500;
+                transition: color 0.2s ease, transform 0.2s ease;
+                display: inline-block;
+            }
+
+            .mega-link:hover {
+                color: var(--accent-color);
+                transform: translateX(3px);
+            }
+
+            .header-actions {
+                display: flex;
+                align-items: center;
+                gap: 1.5rem;
+            }
+
+            .btn-nav {
+                padding: 0.75rem 1.75rem;
+                font-size: 0.9rem;
+            }
+
+            .mobile-toggle {
+                display: none;
+            }
+        }
+
+        /* Mobile Header Logic */
+        @media (max-width: 1023px) {
+            .header-actions {
+                display: flex;
+                align-items: center;
+            }
+
+            .btn-nav {
+                display: none;
+                /* Hide primary CTA in header on mobile, move to menu */
+            }
+
+            .mobile-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 44px;
+                height: 44px;
+                background: none;
+                border: none;
+                cursor: pointer;
+                z-index: 1001;
+                position: relative;
+            }
+
+            .hamburger,
+            .hamburger::before,
+            .hamburger::after {
+                width: 24px;
+                height: 2px;
+                background-color: var(--text-primary);
+                transition: var(--transition);
+                position: absolute;
+            }
+
+            .hamburger::before,
+            .hamburger::after {
+                content: '';
+                left: 0;
+            }
+
+            .hamburger::before {
+                top: -6px;
+            }
+
+            .hamburger::after {
+                bottom: -6px;
+            }
+
+            .mobile-toggle.is-active .hamburger {
+                background-color: transparent;
+            }
+
+            .mobile-toggle.is-active .hamburger::before {
+                transform: rotate(45deg);
+                top: 0;
+            }
+
+            .mobile-toggle.is-active .hamburger::after {
+                transform: rotate(-45deg);
+                bottom: 0;
+            }
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: #ffffff;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s;
+            overflow-y: auto;
+            padding-top: 6rem;
+        }
+
+        .mobile-menu-overlay.is-active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu-inner {
+            padding: 2rem 5vw 4rem;
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 6rem);
+            justify-content: space-between;
+        }
+
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .mobile-link {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            font-weight: 500;
+            padding: 1.25rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: none;
+            border: none;
+            text-align: left;
+            width: 100%;
+            cursor: pointer;
+            font-family: var(--font-main);
+        }
+
+        /* Submenu accordions for mobile */
+        .mobile-submenu {
+            display: none;
+            flex-direction: column;
+            padding: 0 0 1.5rem 1rem;
+            gap: 1rem;
+        }
+
+        .mobile-submenu.is-open {
+            display: flex;
+        }
+
+        .mobile-sublink {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .mobile-menu-footer {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Footer System */
+        .site-footer {
+            background-color: #f7f7f7;
+            padding: 5rem 5vw 2rem;
+            color: var(--text-primary);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr 2fr;
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            color: var(--text-primary);
+            text-decoration: none;
+            margin-bottom: 1.25rem;
+            display: inline-block;
+        }
+
+        .footer-desc {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            max-width: 280px;
+        }
+
+        .footer-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-contact-item {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+
+        .footer-divider {
+            height: 1px;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.06);
+            margin-bottom: 2rem;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copy {
+            font-size: 0.85rem;
+            color: rgba(0, 0, 0, 0.4);
+        }
+
+        .footer-legal-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-legal-link {
+            text-decoration: none;
+            font-size: 0.85rem;
+            color: rgba(0, 0, 0, 0.4);
+            transition: color 0.2s ease;
+        }
+
+        .footer-legal-link:hover {
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 3rem 2rem;
+            }
+
+            .footer-col:first-child {
+                grid-column: span 3;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .footer-col:first-child {
+                grid-column: span 1;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header js-header">
+        <div class="logo">
+            <img src="renga_logo_1772302768985.png" alt="Renga Technology Consulting"
+                style="height: 28px; width: auto; object-fit: contain;">
+        </div>
+        <nav class="desktop-nav">
+            <ul class="nav-list">
+                <li class="nav-item has-dropdown">
+                    <a href="solutions.html" class="nav-link">Solutions</a>
+                    <!-- Mega Menu: Solutions -->
+                    <div class="mega-menu">
+                        <div class="mega-menu-inner">
+                            <div class="mega-col">
+                                <a href="solutions.html#digital-transformation" class="mega-link">Digital
+                                    Transformation</a>
+                                <a href="solutions.html#enterprise-systems" class="mega-link">Enterprise Systems</a>
+                                <a href="solutions.html#infrastructure-cloud" class="mega-link">Infrastructure &
+                                    Cloud</a>
+                            </div>
+                            <div class="mega-col">
+                                <a href="solutions.html#cybersecurity" class="mega-link">Cybersecurity & Compliance</a>
+                                <a href="solutions.html#custom-software" class="mega-link">Custom Software</a>
+                                <a href="solutions.html#managed-services" class="mega-link">Managed IT Services</a>
+                            </div>
+                            <div class="mega-col mega-desc-col">
+                                <p class="mega-desc">Strategic technology capabilities designed for secure institutional
+                                    growth.</p>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item has-dropdown">
+                    <a href="industries.html" class="nav-link">Industries</a>
+                    <!-- Mega Menu: Industries -->
+                    <div class="mega-menu">
+                        <div class="mega-menu-inner">
+                            <div class="mega-col">
+                                <a href="government.html" class="mega-link">Government & Public Sector</a>
+                                <a href="industries.html#finance" class="mega-link">Financial Services</a>
+                                <a href="industries.html#healthcare" class="mega-link">Healthcare & Life Sciences</a>
+                            </div>
+                            <div class="mega-col">
+                                <a href="industries.html#logistics" class="mega-link">Logistics & Infrastructure</a>
+                                <a href="industries.html#education" class="mega-link">Education & Research</a>
+                            </div>
+                            <div class="mega-col mega-desc-col">
+                                <p class="mega-desc">Strategic infrastructure and digital ecosystems tailored for
+                                    high-scale environments.</p>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item"><a href="government.html" class="nav-link">Government</a></li>
+                <li class="nav-item"><a href="case-studies.html" class="nav-link">Case Studies</a></li>
+                <li class="nav-item"><a href="insights.html" class="nav-link">Insights</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <!-- Reuse primary btn class but with specific nav padding -->
+            <a href="#" class="btn btn-primary btn-nav">Start Consultation</a>
+            <button class="mobile-toggle js-mobile-toggle" aria-label="Toggle menu">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-menu-overlay js-mobile-overlay">
+        <div class="mobile-menu-inner">
+            <nav class="mobile-nav">
+                <div class="mobile-nav-item">
+                    <button class="mobile-link has-submenu js-mobile-dropdown">Solutions</button>
+                    <div class="mobile-submenu">
+                        <a href="#" class="mobile-sublink">Digital Transformation</a>
+                        <a href="#" class="mobile-sublink">Enterprise Systems</a>
+                        <a href="#" class="mobile-sublink">Infrastructure & Cloud</a>
+                        <a href="#" class="mobile-sublink">Cybersecurity & Compliance</a>
+                        <a href="#" class="mobile-sublink">Custom Software</a>
+                        <a href="#" class="mobile-sublink">Managed IT Services</a>
+                    </div>
+                </div>
+                <div class="mobile-nav-item">
+                    <button class="mobile-link has-submenu js-mobile-dropdown">Industries</button>
+                    <div class="mobile-submenu">
+                        <a href="#" class="mobile-sublink">Government</a>
+                        <a href="#" class="mobile-sublink">Financial Services</a>
+                        <a href="#" class="mobile-sublink">Healthcare</a>
+                        <a href="#" class="mobile-sublink">Logistics</a>
+                        <a href="#" class="mobile-sublink">Education</a>
+                    </div>
+                </div>
+                <a href="#" class="mobile-link">Case Studies</a>
+                <a href="#" class="mobile-link">Insights</a>
+                <a href="#" class="mobile-link">About</a>
+            </nav>
+            <div class="mobile-menu-footer">
+                <a href="#" class="btn btn-primary btn-full" style="width: 100%;">Start Consultation</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="micro-label reveal-up is-visible" style="margin-bottom: 2rem;">DIGITAL INFRASTRUCTURE
+                PARTNER</span>
+            <h1>
+                <span class="reveal-text"><span>Engineering</span></span>
+                <span class="reveal-text"><span>Digital Confidence.</span></span>
+            </h1>
+            <p class="subhead subhead-reveal">
+                We design secure, scalable digital ecosystems for enterprises, governments, and institutions.
+            </p>
+            <div class="cta-group">
+                <a href="#" class="btn btn-primary">Start a Strategic Conversation</a>
+                <a href="#" class="btn btn-secondary">Explore Our Capabilities</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-img-container">
+                <img src="hero_cinematic_hybrid_1772297961593.png" alt="Cinematic enterprise server room"
+                    id="parallax-img">
+                <div class="data-streams"></div>
+                <!-- Data stream lines for depth -->
+                <div class="data-stream-line line-1"></div>
+                <div class="data-stream-line line-2"></div>
+                <div class="data-stream-line line-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Credibility Section -->
+    <section class="credibility">
+        <div class="cred-header reveal-up">
+            <span class="micro-label">Global Trust</span>
+            <h2 class="cred-heading">Built for institutions that demand reliability.</h2>
+            <p class="cred-para">Renga Technologies partners with enterprises, governments, and high-growth
+                organizations to design secure and scalable digital infrastructure.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-item reveal-up delay-1">
+                <span class="stat-number">15+</span>
+                <h3 class="stat-title">Years of Technology Consulting</h3>
+            </div>
+            <div class="stat-item reveal-up delay-2">
+                <span class="stat-number">6</span>
+                <h3 class="stat-title">Regions Across Africa & South Asia</h3>
+            </div>
+            <div class="stat-item reveal-up delay-3">
+                <span class="stat-number">24/7</span>
+                <h3 class="stat-title">Enterprise Infrastructure Security</h3>
+            </div>
+            <div class="stat-item reveal-up delay-4">
+                <span class="stat-number">100+</span>
+                <h3 class="stat-title">Trusted Public & Private Sector Clients</h3>
+            </div>
+        </div>
+
+        <div class="divider reveal-up"></div>
+
+        <div class="compliance-strip">
+            <div class="compliance-item reveal-up delay-1">
+                <svg class="compliance-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                </svg>
+                Cloud Architecture
+            </div>
+            <div class="compliance-item reveal-up delay-2">
+                <svg class="compliance-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+                Data Protection
+            </div>
+            <div class="compliance-item reveal-up delay-3">
+                <svg class="compliance-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+                Secure Systems Integration
+            </div>
+            <div class="compliance-item reveal-up delay-4">
+                <svg class="compliance-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                    </path>
+                </svg>
+                Managed IT Services
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities Section -->
+    <section class="capabilities">
+        <div class="cap-header reveal-up">
+            <span class="micro-label">Core Capabilities</span>
+            <h2 class="cred-heading">Architecting resilient digital ecosystems.</h2>
+            <p class="cred-para">From infrastructure to intelligent systems, we design technology frameworks that scale
+                securely and perform under pressure.</p>
+        </div>
+
+        <div class="cap-grid">
+            <div class="cap-card featured reveal-up delay-1">
+                <div class="cap-card-bg" style="background-image: url('cap_digital_transformation_1772297977962.png');">
+                </div>
+                <div class="cap-card-content">
+                    <h3 class="cap-title">Digital Transformation Strategy</h3>
+                    <p class="cap-desc">Process modernization, automation architecture, and AI integration for
+                        institutional environments.</p>
+                </div>
+            </div>
+            <div class="cap-card reveal-up delay-2">
+                <div class="cap-card-bg" style="background-image: url('cap_enterprise_systems_1772297995141.png');">
+                </div>
+                <div class="cap-card-content">
+                    <h3 class="cap-title">Enterprise Systems & Platforms</h3>
+                    <p class="cap-desc">ERP, CRM, custom enterprise applications, and operational intelligence
+                        platforms.</p>
+                </div>
+            </div>
+            <div class="cap-card reveal-up delay-3">
+                <div class="cap-card-bg" style="background-image: url('cap_infrastructure_cloud_1772298010139.png');">
+                </div>
+                <div class="cap-card-content">
+                    <h3 class="cap-title">Infrastructure & Cloud Architecture</h3>
+                    <p class="cap-desc">Secure cloud environments, network systems, data centers, and managed IT
+                        frameworks.</p>
+                </div>
+            </div>
+            <div class="cap-card reveal-up delay-4">
+                <div class="cap-card-bg" style="background-image: url('cap_cybersecurity_1772298026843.png');"></div>
+                <div class="cap-card-content">
+                    <h3 class="cap-title">Cybersecurity & Compliance</h3>
+                    <p class="cap-desc">Risk assessment, security architecture, compliance frameworks, and continuous
+                        monitoring.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Immersive Industries Section -->
+    <section class="industries-wrapper">
+
+        <!-- Industry 1: Government -->
+        <div class="industry-panel parallax-container">
+            <div class="js-parallax-bg ind-parallax-wrapper">
+                <div class="ind-bg-layer bg-gov"></div>
+            </div>
+            <div class="ind-overlay"></div>
+            <div class="ind-content">
+                <div class="ind-text-wrapper">
+                    <div class="ind-accent-line"></div>
+                    <h2 class="ind-title ind-reveal" style="transition-delay: 0.1s;">Government &<br>Public Sector</h2>
+                    <p class="ind-desc ind-reveal" style="transition-delay: 0.2s;">
+                        Digital governance platforms, secure citizen systems, and national-scale infrastructure
+                        modernization.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Industry 2: Finance -->
+        <div class="industry-panel parallax-container">
+            <div class="js-parallax-bg ind-parallax-wrapper">
+                <div class="ind-bg-layer bg-fin"></div>
+            </div>
+            <div class="ind-overlay"></div>
+            <div class="ind-content">
+                <div class="ind-text-wrapper">
+                    <div class="ind-accent-line"></div>
+                    <h2 class="ind-title ind-reveal" style="transition-delay: 0.1s;">Financial Services</h2>
+                    <p class="ind-desc ind-reveal" style="transition-delay: 0.2s;">
+                        Secure transaction systems, compliance frameworks, and scalable digital banking environments.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Industry 3: Healthcare -->
+        <div class="industry-panel parallax-container">
+            <div class="js-parallax-bg ind-parallax-wrapper">
+                <div class="ind-bg-layer bg-hlt"></div>
+            </div>
+            <div class="ind-overlay"></div>
+            <div class="ind-content">
+                <div class="ind-text-wrapper">
+                    <div class="ind-accent-line"></div>
+                    <h2 class="ind-title ind-reveal" style="transition-delay: 0.1s;">Healthcare &<br>Life Sciences</h2>
+                    <p class="ind-desc ind-reveal" style="transition-delay: 0.2s;">
+                        Secure data ecosystems, health information systems, and research-driven digital platforms.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Industry 4: Logistics -->
+        <div class="industry-panel parallax-container">
+            <div class="js-parallax-bg ind-parallax-wrapper">
+                <div class="ind-bg-layer bg-log"></div>
+            </div>
+            <div class="ind-overlay"></div>
+            <div class="ind-content">
+                <div class="ind-text-wrapper">
+                    <div class="ind-accent-line"></div>
+                    <h2 class="ind-title ind-reveal" style="transition-delay: 0.1s;">Logistics &<br>Infrastructure</h2>
+                    <p class="ind-desc ind-reveal" style="transition-delay: 0.2s;">
+                        Operational intelligence systems, supply chain optimization, and infrastructure management
+                        platforms.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Industry 5: Education -->
+        <div class="industry-panel parallax-container">
+            <div class="js-parallax-bg ind-parallax-wrapper">
+                <div class="ind-bg-layer bg-edu"></div>
+            </div>
+            <div class="ind-overlay"></div>
+            <div class="ind-content">
+                <div class="ind-text-wrapper">
+                    <div class="ind-accent-line"></div>
+                    <h2 class="ind-title ind-reveal" style="transition-delay: 0.1s;">Education &<br>Research</h2>
+                    <p class="ind-desc ind-reveal" style="transition-delay: 0.2s;">
+                        Institutional management systems, digital campuses, and scalable research infrastructure.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Case Study / Impact Section -->
+    <section class="case-study">
+        <div class="cs-header reveal-up">
+            <h2 class="cred-heading">Delivering measurable transformation.</h2>
+            <p class="cred-para">We partner with institutions to design resilient digital systems that produce tangible
+                results.</p>
+        </div>
+
+        <div class="cs-layout">
+            <div class="cs-content">
+                <h3 class="cs-title reveal-up delay-1">National Digital Infrastructure Modernization</h3>
+
+                <div class="cs-text-block reveal-up delay-1">
+                    <span class="cs-label">The Challenge</span>
+                    <p class="cs-desc">Legacy systems were fragmenting citizen data across departments, creating
+                        security vulnerabilities and operational bottlenecks.</p>
+                </div>
+
+                <div class="cs-text-block reveal-up delay-2">
+                    <span class="cs-label">The Architecture</span>
+                    <p class="cs-desc">A unified cloud-native framework with zero-trust security protocols, centralizing
+                        data operations while maintaining rigid compliance standards.</p>
+                </div>
+
+                <div class="cs-metrics reveal-up delay-3">
+                    <div class="cs-metric-item">
+                        <span class="cs-metric-number">40%</span>
+                        <span class="cs-metric-desc">Operational Efficiency Improvement</span>
+                    </div>
+                    <div class="cs-metric-item">
+                        <span class="cs-metric-number">99.98%</span>
+                        <span class="cs-metric-desc">Infrastructure Uptime Maintained</span>
+                    </div>
+                    <div class="cs-metric-item">
+                        <span class="cs-metric-number">60%</span>
+                        <span class="cs-metric-desc">Reduction in System Downtime</span>
+                    </div>
+                </div>
+
+                <a href="#" class="cs-link reveal-up delay-4">
+                    View Full Case Study
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="cs-visual reveal-up delay-2 parallax-container">
+                <div class="js-parallax-bg cs-parallax-wrapper">
+                    <div class="cs-bg-image"></div>
+                </div>
+                <div class="cs-visual-overlay"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Presence Section -->
+    <section class="global-presence">
+        <div class="gp-header reveal-up">
+            <span class="micro-label">GLOBAL PRESENCE</span>
+            <h2 class="cred-heading">Operating across regions. Delivering with precision.</h2>
+            <p class="cred-para">Renga Technologies maintains a strong operational footprint across Africa and South
+                Asia, supporting institutions with regional expertise and global standards.</p>
+        </div>
+
+        <div class="gp-divider reveal-up"></div>
+
+        <div class="gp-map-container reveal-up delay-1">
+            <!-- Simplified abstract worldview map -->
+            <svg class="world-map" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+                <!-- North America -->
+                <path d="M150,150 Q200,80 280,100 Q300,180 230,220 Q180,240 180,200 Q140,180 150,150 Z" />
+                <!-- South America -->
+                <path d="M250,250 Q290,260 330,320 Q320,420 280,450 Q240,400 240,300 Z" />
+                <!-- Europe/Asia -->
+                <path d="M480,120 Q600,60 850,100 Q900,180 820,220 Q700,200 600,150 Q520,160 480,120 Z" />
+                <!-- Africa (Highlighted) -->
+                <path class="region-active" d="M460,180 Q520,180 570,250 Q560,350 510,380 Q450,300 440,240 Z" />
+                <!-- South Asia / Oceania (Highlighted) -->
+                <path class="region-active" d="M680,220 Q750,220 800,280 Q850,350 810,420 Q740,380 680,220 Z" />
+            </svg>
+
+            <!-- Slow pulse markers -->
+            <div class="pulse-marker marker-lagos"></div>
+            <div class="pulse-marker marker-nairobi"></div>
+            <div class="pulse-marker marker-mumbai"></div>
+            <div class="pulse-marker marker-singapore"></div>
+        </div>
+
+        <div class="gp-info-grid">
+            <div class="gp-info-block reveal-up delay-1">
+                <h3 class="gp-info-title">Regional Offices</h3>
+            </div>
+            <div class="gp-info-block reveal-up delay-2">
+                <h3 class="gp-info-title">Cross-Border Infrastructure Deployments</h3>
+            </div>
+            <div class="gp-info-block reveal-up delay-3">
+                <h3 class="gp-info-title">24/7 Enterprise Support Capability</h3>
+            </div>
+            <div class="gp-info-block reveal-up delay-4">
+                <h3 class="gp-info-title">Multi-Industry Operational Expertise</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership & Governance Section -->
+    <section class="leadership">
+        <div class="ldr-header reveal-up">
+            <span class="micro-label">LEADERSHIP & GOVERNANCE</span>
+            <h2 class="cred-heading">Led by experience. Guided by accountability.</h2>
+            <p class="cred-para">Our leadership team brings decades of experience across enterprise systems,
+                infrastructure architecture, cybersecurity, and institutional transformation.</p>
+        </div>
+
+        <div class="ldr-divider reveal-up"></div>
+
+        <div class="ldr-grid">
+            <!-- Profile 1 -->
+            <div class="ldr-profile reveal-up delay-1">
+                <div class="ldr-image-wrapper">
+                    <img src="placeholder_ceo.jpg" alt="CEO Portrait">
+                </div>
+                <h3 class="ldr-name">
+                    Chief Executive Officer
+                    <a href="#" class="linkedin-link" aria-label="LinkedIn Profile">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                        </svg>
+                    </a>
+                </h3>
+                <span class="ldr-title">Enterprise Technology & Strategy</span>
+                <p class="ldr-desc">Driving the global vision for Renga Technologies with over 20 years in institutional
+                    modernization.</p>
+            </div>
+
+            <!-- Profile 2 -->
+            <div class="ldr-profile reveal-up delay-2">
+                <div class="ldr-image-wrapper">
+                    <img src="placeholder_cto.jpg" alt="CTO Portrait">
+                </div>
+                <h3 class="ldr-name">
+                    Chief Technology Officer
+                    <a href="#" class="linkedin-link" aria-label="LinkedIn Profile">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                        </svg>
+                    </a>
+                </h3>
+                <span class="ldr-title">Infrastructure & Cloud Architecture</span>
+                <p class="ldr-desc">Architecting scalable, resilient environments capable of sustaining high-volume
+                    enterprise data systems.</p>
+            </div>
+
+            <!-- Profile 3 -->
+            <div class="ldr-profile reveal-up delay-3">
+                <div class="ldr-image-wrapper">
+                    <img src="placeholder_ciso.jpg" alt="Security Head Portrait">
+                </div>
+                <h3 class="ldr-name">
+                    Head of Security
+                    <a href="#" class="linkedin-link" aria-label="LinkedIn Profile">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                        </svg>
+                    </a>
+                </h3>
+                <span class="ldr-title">Cybersecurity & Compliance</span>
+                <p class="ldr-desc">Enforcing zero-trust protocols and rigid risk-assessment frameworks for government
+                    and finance clients.</p>
+            </div>
+        </div>
+
+        <!-- Governance Statement Block -->
+        <div class="governance-block reveal-up delay-1">
+            <h3 class="gov-title">Our Commitment to Governance</h3>
+            <p class="gov-statement">
+                At Renga Technologies, we believe that true transformation is built on a foundation of trust. Our
+                operations are governed by an unwavering commitment to <strong>ethical technology practices</strong>,
+                rigorous <strong>compliance frameworks</strong>, and a strict <strong>security-first approach</strong>
+                to infrastructure architecture. We focus on establishing long-term institutional partnerships where
+                transparency and operational resilience are never compromised.
+            </p>
+        </div>
+    </section>
+
+    <!-- Strategic Engagement Section -->
+    <section class="engagement">
+        <div class="eng-header reveal-up">
+            <span class="micro-label">STRATEGIC ENGAGEMENT</span>
+            <h2 class="cred-heading">Start a structured conversation.</h2>
+            <p class="cred-para">Whether you're modernizing national infrastructure, strengthening enterprise security,
+                or scaling digital systems, our team is ready to engage.</p>
+        </div>
+
+        <div class="eng-divider reveal-up"></div>
+
+        <div class="eng-grid">
+            <!-- Pathway 1 -->
+            <a href="#" class="eng-pathway reveal-up delay-1">
+                <div class="eng-pathway-accent"></div>
+                <h3 class="eng-pathway-title">
+                    Request a Strategic Consultation
+                    <svg class="eng-pathway-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </h3>
+                <p class="eng-pathway-desc">Discuss enterprise or institutional digital transformation initiatives.</p>
+            </a>
+
+            <!-- Pathway 2 -->
+            <a href="#" class="eng-pathway reveal-up delay-2">
+                <div class="eng-pathway-accent"></div>
+                <h3 class="eng-pathway-title">
+                    Government & Public Sector Inquiry
+                    <svg class="eng-pathway-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </h3>
+                <p class="eng-pathway-desc">Engage our team for secure infrastructure and digital governance programs.
+                </p>
+            </a>
+
+            <!-- Pathway 3 -->
+            <a href="#" class="eng-pathway reveal-up delay-3">
+                <div class="eng-pathway-accent"></div>
+                <h3 class="eng-pathway-title">
+                    Enterprise Partnership Discussion
+                    <svg class="eng-pathway-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </h3>
+                <p class="eng-pathway-desc">Explore long-term collaboration and scalable technology frameworks.</p>
+            </a>
+
+            <!-- Pathway 4 -->
+            <a href="#" class="eng-pathway reveal-up delay-4">
+                <div class="eng-pathway-accent"></div>
+                <h3 class="eng-pathway-title">
+                    Careers & Talent Opportunities
+                    <svg class="eng-pathway-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </h3>
+                <p class="eng-pathway-desc">Join a team building resilient digital ecosystems.</p>
+            </a>
+        </div>
+
+        <div class="eng-form-container reveal-up delay-1">
+            <h3 class="eng-form-title">Direct Inquiry</h3>
+            <form class="eng-form" action="#" method="POST" onsubmit="event.preventDefault();">
+                <div class="form-group">
+                    <label class="form-label" for="name">Name</label>
+                    <input class="form-input" type="text" id="name" name="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="organization">Organization</label>
+                    <input class="form-input" type="text" id="organization" name="organization" required
+                        placeholder="Organization Name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="role">Role</label>
+                    <input class="form-input" type="text" id="role" name="role" required placeholder="Executive Title">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="email">Email</label>
+                    <input class="form-input" type="email" id="email" name="email" required
+                        placeholder="john@example.com">
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label" for="inquiry-type">Inquiry Type</label>
+                    <select class="form-select" id="inquiry-type" name="inquiry-type" required>
+                        <option value="" disabled selected>Select an option...</option>
+                        <option value="strategic-consultation">Strategic Consultation</option>
+                        <option value="government">Government & Public Sector</option>
+                        <option value="partnership">Enterprise Partnership</option>
+                        <option value="careers">Careers & Talent</option>
+                        <option value="other">Other Inquiry</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label" for="message">Message</label>
+                    <textarea class="form-textarea" id="message" name="message" required
+                        placeholder="Briefly describe your institutional requirement..."></textarea>
+                </div>
+                <div class="eng-form-submit">
+                    <button type="submit" class="btn-submit-inquiry">Submit Inquiry</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Premium Institutional Footer -->
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <!-- Col 1 -->
+            <div class="footer-col">
+                <a href="#" class="footer-logo">Renga Technologies</a>
+                <p class="footer-desc">Engineering secure digital ecosystems for institutions and enterprises.</p>
+            </div>
+
+            <!-- Col 2 -->
+            <div class="footer-col">
+                <span class="footer-label">Solutions</span>
+                <ul class="footer-list">
+                    <li><a href="#" class="footer-link">Digital Transformation</a></li>
+                    <li><a href="#" class="footer-link">Enterprise Systems</a></li>
+                    <li><a href="#" class="footer-link">Infrastructure & Cloud</a></li>
+                    <li><a href="#" class="footer-link">Cybersecurity</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3 -->
+            <div class="footer-col">
+                <span class="footer-label">Industries</span>
+                <ul class="footer-list">
+                    <li><a href="#" class="footer-link">Government</a></li>
+                    <li><a href="#" class="footer-link">Financial Services</a></li>
+                    <li><a href="#" class="footer-link">Healthcare</a></li>
+                    <li><a href="#" class="footer-link">Logistics</a></li>
+                    <li><a href="#" class="footer-link">Education</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4 -->
+            <div class="footer-col">
+                <span class="footer-label">Company</span>
+                <ul class="footer-list">
+                    <li><a href="#" class="footer-link">About</a></li>
+                    <li><a href="#" class="footer-link">Leadership</a></li>
+                    <li><a href="#" class="footer-link">Case Studies</a></li>
+                    <li><a href="#" class="footer-link">Insights</a></li>
+                    <li><a href="#" class="footer-link">Careers</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 5 -->
+            <div class="footer-col">
+                <span class="footer-label">Contact</span>
+                <div class="footer-contact-item">
+                    <a href="mailto:contact@rengatech.com" class="footer-link">contact@rengatech.com</a>
+                </div>
+                <div class="footer-contact-item" style="margin-bottom: 1.5rem;">
+                    <a href="tel:+18005550199" class="footer-link">+1 (800) 555-0199</a>
+                </div>
+                <div class="footer-contact-item">
+                    <strong style="color: var(--text-primary); font-weight: 500;">Regional Hubs:</strong><br>
+                    <span style="display:inline-block; margin-top:0.4rem;">Lagos, Nairobi, Mumbai, Singapore</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+            <div class="footer-copy">&copy; 2026 Renga Technologies. All rights reserved.</div>
+            <div class="footer-legal-links">
+                <a href="#" class="footer-legal-link">Privacy Policy</a>
+                <a href="#" class="footer-legal-link">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Subtle Parallax Effect on Scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            // Navigation Scroll State
+            const header = document.querySelector('.js-header');
+            const scrollThreshold = 40;
+
+            const updateHeaderState = () => {
+                if (window.scrollY > scrollThreshold) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            };
+
+            // Initial check and scroll listener for header
+            updateHeaderState();
+            window.addEventListener('scroll', updateHeaderState, { passive: true });
+
+            // Mobile Menu Logic
+            const mobileToggle = document.querySelector('.js-mobile-toggle');
+            const mobileOverlay = document.querySelector('.js-mobile-overlay');
+            const body = document.body;
+
+            if (mobileToggle && mobileOverlay) {
+                mobileToggle.addEventListener('click', () => {
+                    const isOpening = !mobileOverlay.classList.contains('is-active');
+                    mobileToggle.classList.toggle('is-active');
+                    mobileOverlay.classList.toggle('is-active');
+
+                    if (isOpening) {
+                        body.style.overflow = 'hidden'; // Prevent background scrolling
+                    } else {
+                        body.style.overflow = '';
+                    }
+                });
+            }
+
+            // Mobile Submenu Accordion Logic
+            const mobileDropdowns = document.querySelectorAll('.js-mobile-dropdown');
+            mobileDropdowns.forEach(dropdown => {
+                dropdown.addEventListener('click', (e) => {
+                    const submenu = dropdown.nextElementSibling;
+                    if (submenu && submenu.classList.contains('mobile-submenu')) {
+                        // Toggle this submenu
+                        const isOpen = submenu.classList.contains('is-open');
+
+                        // Optional: close other open submenus first (accordion style)
+                        document.querySelectorAll('.mobile-submenu.is-open').forEach(openSub => {
+                            if (openSub !== submenu) {
+                                openSub.classList.remove('is-open');
+                            }
+                        });
+
+                        if (!isOpen) {
+                            submenu.classList.add('is-open');
+                        } else {
+                            submenu.classList.remove('is-open');
+                        }
+                    }
+                });
+            });
+
+            // Scroll Reveal Animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-up, .industry-panel').forEach((el) => {
+                observer.observe(el);
+            });
+
+            const visualImg = document.getElementById('parallax-img');
+            const parallaxPanels = document.querySelectorAll('.parallax-container');
+
+            // Only apply if user hasn't disabled animations
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (!prefersReducedMotion) {
+                let lastScrollY = window.scrollY;
+                let ticking = false;
+
+                const updateParallax = () => {
+                    const scrolled = window.scrollY;
+                    const windowHeight = window.innerHeight;
+
+                    // Hero Image Parallax (already there, refined)
+                    if (visualImg) {
+                        const scale = 1.03 + (scrolled * 0.0001); // Even gentler scale
+                        const yPos = scrolled * 0.12; // Slower translate
+                        if (scale < 1.08) { // Strict cap on scale
+                            visualImg.style.transform = `scale(${scale}) translateY(${yPos}px)`;
+                        }
+                    }
+
+                    // Industry Panels Parallax (Scroll Driven)
+                    parallaxPanels.forEach(panel => {
+                        const bgLayer = panel.querySelector('.js-parallax-bg');
+                        if (bgLayer) {
+                            const rect = panel.getBoundingClientRect();
+                            // Only animate if panel is somewhat visible in viewport
+                            if (rect.top <= windowHeight && rect.bottom >= 0) {
+                                // Calculate how far through the viewport the panel is
+                                // 0 = just entering bottom, 1 = fully exited top
+                                const progress = 1 - (rect.bottom / (windowHeight + rect.height));
+
+                                // Map progress (0 to 1) to scale (1.05 to 1.10)
+                                const panelScale = 1.05 + (progress * 0.05);
+
+                                // Optional slight translating parallax as well, if desired
+                                const panelY = (rect.top * 0.15); // moves bg slightly opposite to scroll direction
+
+                                // Apply the constrained parallax transformation
+                                bgLayer.style.transform = `scale(${panelScale}) translateY(${panelY}px)`;
+                            }
+                        }
+                    });
+
+                    ticking = false;
+                };
+
+                window.addEventListener('scroll', () => {
+                    lastScrollY = window.scrollY;
+                    if (!ticking) {
+                        window.requestAnimationFrame(() => {
+                            updateParallax();
+                        });
+                        ticking = true;
+                    }
+                });
+            }
+
+
+        });
+    </script>
+</body>
+
+</html>
